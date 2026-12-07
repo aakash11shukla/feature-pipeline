@@ -8,6 +8,41 @@ human approval after every stage, keeps its working state in `.scratch/`
 (never committed), and enforces hygiene around branching, local-only test
 scaffolding, and PR title conventions.
 
+## What this adds on top of Matt Pocock's skills
+
+This skill is an orchestrator, not a replacement, for the individual
+[Matt Pocock skills](https://github.com/mattpocock) it calls out to
+(`/grilling`, `/domain-modeling`, `/codebase-design`, `/tdd`, `/prototype`,
+`/diagnosing-bugs`, `/code-review`, `/pr`). Those skills each do one thing
+well in isolation; `feature-pipeline` is the glue that sequences them into a
+single, resumable, ticket-to-PR workflow and adds the process scaffolding
+none of them own individually:
+
+- **Interactive stage gates** — explicit human approval required between each
+  of the 5 stages, instead of a one-shot run-to-completion pass.
+- **Ticket & branch lifecycle** — looks up or creates the Jira/tracker ticket,
+  cuts the feature branch off latest `main`, and threads the ticket key
+  through branch name, commits, and PR title automatically.
+- **Persistent handoff state** — `.scratch/brief.md`, `plan.md`,
+  `handoff.md`, `gate-report.md`, `review-report.md` let you pause after any
+  gate and resume later without re-deriving context.
+- **Model tiering** — routes each stage to the right model (fast/cheap for
+  briefing and gating, Opus for planning and review, Sonnet for
+  implementation) instead of running every stage at the same cost.
+- **Real local integration testing** — optionally spawns the service locally
+  and exercises it with actual API calls (or a local-only test controller
+  when no endpoint exists yet), rather than stopping at unit tests/mocks.
+- **Local-test-branch hygiene** — guarantees throwaway test controllers/debug
+  harnesses never leak into the feature branch or PR diff.
+- **Notion testing evidence** — optionally publishes a Notion doc with test
+  cases, mock data, and execution logs, and links it from the PR body.
+- **PR title enforcement** — enforces the `[PROJECT-123] Title` convention
+  end to end.
+
+In short: the Matt Pocock skills are the tools; `feature-pipeline` is the
+checklist and state machine that decides when to reach for each one, gates
+progress on human sign-off, and ties the result back to a ticket and a PR.
+
 ## What it does
 
 | Stage | Purpose | Human gate |
