@@ -11,7 +11,9 @@ scaffolding, and PR title conventions.
 ## What this adds on top of Matt Pocock's skills
 
 This skill is an orchestrator, not a replacement, for the individual
-[Matt Pocock skills](https://github.com/mattpocock) it calls out to
+[Matt Pocock skills](https://github.com/mattpocock) it calls out to —
+those skills are maintained and licensed separately by Matt Pocock; this
+repo doesn't vendor or redistribute them, it only invokes them by name
 (`/grilling`, `/domain-modeling`, `/codebase-design`, `/tdd`, `/prototype`,
 `/diagnosing-bugs`, `/code-review`, `/pr`). Those skills each do one thing
 well in isolation; `feature-pipeline` is the glue that sequences them into a
@@ -120,6 +122,3 @@ each gate. You can stop at any gate and resume later — state is preserved in
   `.gitignore` — so it won't pollute your repo's ignore rules for other
   tools.
 
-## License
-
-MIT
